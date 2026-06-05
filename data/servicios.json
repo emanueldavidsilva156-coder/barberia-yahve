@@ -1,0 +1,26 @@
+[
+  {
+    "id": "corte",
+    "name": "Corte de cabello",
+    "description": "Corte moderno y detallado, con estilo personalizado según tu look.",
+    "price": 10000
+  },
+  {
+    "id": "barba",
+    "name": "Perfilado de barba",
+    "description": "Afeitado y perfilado con líneas precisas y acabado suave.",
+    "price": 7500
+  },
+  {
+    "id": "color",
+    "name": "Coloración / Decoloración",
+    "description": "Cambio de tono o aclarado moderno con tratamiento final.",
+    "price": 7500
+  },
+  {
+    "id": "combo",
+    "name": "Corte + Barba",
+    "description": "Servicio completo con corte y perfilado de barba en la misma visita.",
+    "price": 20000
+  }
+]

@@ -7,6 +7,9 @@
 // Mientras quede en "" el sitio funciona igual, pero NO se guarda en la planilla
 // y por lo tanto NO se envía el recordatorio por email.
 const URL_RESERVAS = "https://script.google.com/macros/s/AKfycbzjVLCXNCEaB5DcRzLMPw4PIkdLTCRHzhxqZj5BJFRdUHbrHB_NPH62ATwNOVO2KEmy/exec";
+const RUTA_SERVICIOS_JSON = window.location.pathname.includes('/secciones-de-la-pagina/')
+  ? '../data/servicios.json'
+  : './data/servicios.json';
 
 document.addEventListener("DOMContentLoaded", function () {
 
@@ -24,6 +27,8 @@ document.addEventListener("DOMContentLoaded", function () {
   const resumen = document.getElementById("resumen-turno");
   const precioServicio = document.getElementById("precio-servicio");
   const avisoFecha = document.getElementById("aviso-fecha");
+  const serviciosDisponibles = document.getElementById("servicios-disponibles");
+  const toastEl = document.getElementById("toast-confirmacion");
 
   // =========================
   // PRECIOS
@@ -147,17 +152,67 @@ document.addEventListener("DOMContentLoaded", function () {
   // No bloquea la confirmación: si falla o no está configurado, el turno
   // igual se confirma y se abre WhatsApp.
   // =========================
+  function mostrarToastConfirmacion() {
+    if (!toastEl) return;
+    const toast = new bootstrap.Toast(toastEl);
+    toast.show();
+  }
+
+  async function cargarServiciosDesdeJSON() {
+    if (!serviciosDisponibles) return;
+    serviciosDisponibles.innerHTML = `<div class="alert alert-info">Cargando servicios disponibles desde JSON...</div>`;
+
+    try {
+      const response = await fetch(RUTA_SERVICIOS_JSON);
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+      const datos = await response.json();
+      if (!Array.isArray(datos)) throw new Error("Formato JSON inválido");
+
+      servicio.innerHTML = `<option value="">-- Selecciona un servicio --</option>`;
+      serviciosDisponibles.innerHTML = datos.map(s => {
+        precios[s.id] = s.price;
+        return `
+          <div class="col">
+            <div class="card h-100 shadow-sm">
+              <div class="card-body">
+                <h5 class="card-title">${s.name}</h5>
+                <p class="card-text">${s.description}</p>
+                <p class="fw-bold mb-0">${formatoMoneda.format(s.price)}</p>
+              </div>
+            </div>
+          </div>`;
+      }).join("");
+
+      datos.forEach(item => {
+        servicio.innerHTML += `<option value="${item.id}">${item.name}</option>`;
+      });
+    } catch (_error) {
+      serviciosDisponibles.innerHTML = `
+        <div class="alert alert-warning">
+          No se pudieron cargar los servicios desde JSON. El formulario continuará funcionando con los datos disponibles.
+        </div>`;
+      servicio.innerHTML = `
+        <option value="">-- Selecciona un servicio --</option>
+        <option value="corte">Corte de cabello</option>
+        <option value="barba">Perfilado de barba</option>
+        <option value="color">Coloración / Decoloración</option>
+        <option value="combo">Corte + Barba</option>`;
+    }
+  }
+
+  cargarServiciosDesdeJSON();
+
   async function guardarEnPlanilla(turno) {
     if (!URL_RESERVAS) return; // todavía no configuraste la URL
     try {
       await fetch(URL_RESERVAS, {
         method: "POST",
-        // text/plain evita el "preflight" CORS que rechaza Apps Script
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(turno)
       });
-    } catch (error) {
-      console.error("No se pudo guardar el turno en la planilla:", error);
+    } catch (_error) {
+      // Se ignoran los errores para no usar la consola en el entregable.
     }
   }
 
@@ -233,6 +288,7 @@ document.addEventListener("DOMContentLoaded", function () {
       </div>
     `;
     resumen.scrollIntoView({ behavior: "smooth", block: "center" });
+    mostrarToastConfirmacion();
 
     // 8) Mensaje automático de WhatsApp
     const mensaje = `¡Hola! Quiero confirmar mi turno en Barbería YAHVE:

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Presentación de Proyecto - Barbería YAHVE</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { background: #121212; color: #f8f9fa; }
+    .slide { min-height: 100vh; padding: 4rem 1.5rem; }
+    .page-header { margin-bottom: 2rem; }
+    .card pre { background: #1e1e1e; color: #f8f9fa; }
+    .page-nav { position: fixed; bottom: 1rem; left: 50%; transform: translateX(-50%); }
+    .slide:not(.active) { display: none; }
+  </style>
+</head>
+<body>
+  <div class="container py-5">
+    <header class="page-header text-center">
+      <h1 class="display-5">Presentación del Proyecto</h1>
+      <p class="lead">Barbería YAHVE — flujo completo, Fetch JSON, biblioteca JS externa y documentación entregable.</p>
+      <div class="btn-group mt-3" role="group">
+        <button class="btn btn-outline-light" id="prevBtn">Anterior</button>
+        <button class="btn btn-outline-light" id="nextBtn">Siguiente</button>
+      </div>
+    </header>
+
+    <section class="slide active" id="slide-1">
+      <h2>1. Contexto del Proyecto</h2>
+      <p>La aplicación simula un proceso comercial de reservas para una barbería real. El usuario elige servicio, fecha y horario, valida datos y recibe confirmación visual y por WhatsApp.</p>
+      <ul>
+        <li>Objetivo técnico: manipulación del DOM, eventos y validaciones.</li>
+        <li>Fuente de datos: servicios cargados desde un archivo JSON con Fetch.</li>
+        <li>Librería externa usada: Bootstrap 5 (CSS + JS) y Font Awesome.</li>
+      </ul>
+    </section>
+
+    <section class="slide" id="slide-2">
+      <h2>2. Flujo funcional completo</h2>
+      <ol>
+        <li>El sitio carga la página de agenda.</li>
+        <li>Fetch obtiene <code>data/servicios.json</code> y genera opciones de servicio.</li>
+        <li>El usuario selecciona servicio, fecha, horario y datos de contacto.</li>
+        <li>El formulario valida campos, teléfono, email y duplicados.</li>
+        <li>Si todo está ok, guarda la reserva en <code>localStorage</code> y envía datos a la planilla Google Apps Script.</li>
+        <li>Se muestra un resumen visual, un Toast de Bootstrap y se abre WhatsApp.</li>
+      </ol>
+      <p>Estados clave:</p>
+      <ul>
+        <li>Cargando servicios</li>
+        <li>Pantalla de validación</li>
+        <li>Confirmación con resumen</li>
+        <li>Toast de librería externa</li>
+      </ul>
+    </section>
+
+    <section class="slide" id="slide-3">
+      <h2>3. Código principal</h2>
+      <div class="card mb-3">
+        <div class="card-body">
+          <h5>HTML</h5>
+          <pre>&lt;select id="servicio"&gt; ... &lt;/select&gt;</pre>
+        </div>
+      </div>
+      <div class="card mb-3">
+        <div class="card-body">
+          <h5>JS</h5>
+          <pre>await fetch(RUTA_SERVICIOS_JSON);
+new bootstrap.Toast(toastEl).show();
+localStorage.setItem("turnos", JSON.stringify(turnosGuardados));</pre>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-body">
+          <h5>JSON</h5>
+          <pre>[
+  { "id": "corte", "name": "Corte de cabello", "price": 10000 },
+  { "id": "barba", "name": "Perfilado de barba", "price": 7500 }
+]</pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="slide-4">
+      <h2>4. Repositorio y demo</h2>
+      <p>Repositorio del proyecto:</p>
+      <p><a class="link-light" href="https://github.com/emanueldavidsilva156-coder/barberia-yahve" target="_blank">https://github.com/emanueldavidsilva156-coder/barberia-yahve</a></p>
+      <p>Demo disponible abriendo <code>secciones-de-la-pagina/agenda.html</code> y completando el formulario.</p>
+      <p>El flujo visible en el demo incluye:</p>
+      <ul>
+        <li>Carga de servicios desde JSON.</li>
+        <li>Validaciones de formulario sin prompt/alert.</li>
+        <li>Confirmación con resumen HTML y Toast de Bootstrap.</li>
+      </ul>
+    </section>
+
+    <section class="slide" id="slide-5">
+      <h2>5. Reflexión final</h2>
+      <p>Se construyó una aplicación web con los requerimientos del curso:</p>
+      <ul>
+        <li>Interacción DOM y eventos.</li>
+        <li>Uso de Fetch para cargar datos JSON externos.</li>
+        <li>Integración de librería externa real: Bootstrap JS + CSS y Font Awesome.</li>
+        <li>Flujo de negocio completo: reserva, validación, persistencia y comunicación.</li>
+      </ul>
+      <p>La entrega incluye documentación visible y un flujo fácil de evaluar sin ambigüedades.</p>
+    </section>
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    let current = 0;
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+
+    function showSlide(index) {
+      slides[current].classList.remove('active');
+      current = (index + slides.length) % slides.length;
+      slides[current].classList.add('active');
+    }
+
+    prevBtn.addEventListener('click', () => showSlide(current - 1));
+    nextBtn.addEventListener('click', () => showSlide(current + 1));
+  </script>
+</body>
+</html>
