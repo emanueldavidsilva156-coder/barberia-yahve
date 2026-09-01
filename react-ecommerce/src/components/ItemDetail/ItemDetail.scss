@@ -1,0 +1,15 @@
+@use '../../styles/variables' as v;
+
+.item-detail {
+  &__img {
+    border-radius: v.$radius-lg;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+  }
+
+  &__price {
+    color: v.$secondary-strong;
+    font-size: 1.6rem;
+  }
+}

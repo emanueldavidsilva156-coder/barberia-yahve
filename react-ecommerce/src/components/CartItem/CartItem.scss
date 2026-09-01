@@ -1,0 +1,30 @@
+@use '../../styles/variables' as v;
+
+.cart-item {
+  padding: 1rem;
+
+  &__img {
+    width: 72px;
+    height: 72px;
+    object-fit: cover;
+    border-radius: v.$radius-md;
+  }
+
+  &__name {
+    color: v.$text-dark;
+    text-decoration: none;
+
+    &:hover {
+      color: v.$secondary-strong;
+    }
+  }
+
+  &__count {
+    max-width: 130px;
+  }
+
+  &__subtotal {
+    min-width: 110px;
+    text-align: right;
+  }
+}

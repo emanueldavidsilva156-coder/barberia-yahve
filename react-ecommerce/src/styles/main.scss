@@ -1,0 +1,23 @@
+@use 'variables' as v;
+
+body {
+  font-family: v.$font-main;
+  background-color: v.$bg-light;
+  color: v.$text-dark;
+}
+
+a {
+  color: v.$secondary-strong;
+}
+
+.btn-primary {
+  --bs-btn-bg: #{v.$secondary};
+  --bs-btn-border-color: #{v.$secondary};
+  --bs-btn-hover-bg: #{v.$secondary-strong};
+  --bs-btn-hover-border-color: #{v.$secondary-strong};
+  --bs-btn-active-bg: #{v.$secondary-strong};
+}
+
+.card {
+  border-radius: v.$radius-lg;
+}

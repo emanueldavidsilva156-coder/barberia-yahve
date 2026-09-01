@@ -1,0 +1,18 @@
+.item-count {
+  &__group {
+    max-width: 190px;
+  }
+
+  // Oculta las flechas nativas del input number para usar los botones propios.
+  input[type='number'] {
+    appearance: textfield;
+    -moz-appearance: textfield;
+
+    &::-webkit-outer-spin-button,
+    &::-webkit-inner-spin-button {
+      appearance: none;
+      -webkit-appearance: none;
+      margin: 0;
+    }
+  }
+}

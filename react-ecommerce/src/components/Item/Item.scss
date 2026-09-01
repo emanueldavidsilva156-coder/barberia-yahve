@@ -1,0 +1,41 @@
+@use '../../styles/variables' as v;
+
+.item-card {
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: v.$radius-lg;
+  overflow: hidden;
+  transition: transform v.$transition-base, box-shadow v.$transition-base;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+  }
+
+  &__media {
+    position: relative;
+    background-color: #ececed;
+  }
+
+  &__img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+  }
+
+  &__badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+  }
+
+  &__brand {
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+  }
+
+  &__price {
+    color: v.$secondary-strong;
+    font-size: 1.15rem;
+  }
+}

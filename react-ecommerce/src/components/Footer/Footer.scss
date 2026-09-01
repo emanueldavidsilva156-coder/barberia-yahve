@@ -1,0 +1,10 @@
+@use '../../styles/variables' as v;
+
+.footer-shop {
+  background-color: v.$primary;
+  color: v.$text-light;
+
+  .text-accent {
+    color: v.$secondary;
+  }
+}

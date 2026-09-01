@@ -1,0 +1,31 @@
+@use '../../styles/variables' as v;
+
+.navbar-shop {
+  background-color: v.$primary;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+
+  .navbar-brand {
+    letter-spacing: 0.5px;
+  }
+
+  .text-accent {
+    color: v.$secondary;
+  }
+
+  .nav-link {
+    color: rgba(255, 255, 255, 0.75);
+    transition: color v.$transition-fast;
+
+    &:hover,
+    &:focus {
+      color: v.$text-light;
+    }
+
+    &.active {
+      color: v.$text-light;
+      font-weight: 600;
+      border-bottom: 2px solid v.$secondary;
+    }
+  }
+}
