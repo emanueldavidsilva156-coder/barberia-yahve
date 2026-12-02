@@ -1,144 +1,154 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <!-- imagen y titulo de la pestaña-->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reservá tu turno | Yahvé Barbería Córdoba</title>
+  <link rel="icon" type="image/jpeg" href="../assets/logo.jpeg">
+  <meta name="theme-color" content="#141414">
 
+  <!-- SEO -->
+  <meta name="description" content="Reservá tu turno online en Yahvé Barbería, Av. 24 de Septiembre 1814, Córdoba. Elegí servicio, barbero y horario. Pagás en el local.">
+  <meta name="author" content="Emanuel Silva">
+  <meta property="og:title" content="Reservá tu turno en Yahvé Barbería">
+  <meta property="og:description" content="Elegí servicio, barbero y horario en un minuto. Av. 24 de Septiembre 1814, Córdoba.">
+  <meta property="og:image" content="https://emanueldavidsilva156-coder.github.io/barberia-yahve/assets/logo.jpeg">
+  <meta property="og:url" content="https://emanueldavidsilva156-coder.github.io/barberia-yahve/secciones-de-la-pagina/agenda.html">
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Agenda</title>
-    <link rel="icon" type="image/png" href="../assets/logo.jpeg"/>
-    <!-- Bootstrap 5 CDN para formularios responsivos (.form-control, .btn) -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Estilos personalizados con transiciones suaves en formularios -->
-    <link rel="stylesheet" href="../css-hojas-de-estilo/estilos-compiled.css">
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-     <!-- SEO -->
-  <meta name="description" content="Agendá tu turno en Barbershop YAHVE, barbería en Córdoba. Cortes modernos, fades y barba con atención profesional. Reservá online ahora.">
-  <meta name="keywords" content="reservar turno barbería Córdoba, agenda barbería Córdoba, turnos online barbería, sacar turno barbería Córdoba ,reserva corte de pelo Córdoba">
-  <meta name="author" content="Emanuel silva">
-  <meta name="owner" content="Barbershop YAHVE">
-
-<!-- OPEN GRAPH -->
-  <meta property="og:title" content="Agenda tu turno en Barbershop YAHVE">
-  <meta property="og:image" content="https://github.com/emanueldavidsilva156-coder/barberia-yahve/blob/main/assets/logo.jpeg">
-  <meta property="og:url" content="https://github.com/emanueldavidsilva156-coder/barberia-yahve/blob/main/secciones-de-la-pagina/agenda.html">
-  <meta property="og:description" content="Agendá tu turno en Barbershop YAHVE, barbería en Córdoba. Cortes modernos, fades y barba con atención profesional. Reservá online ahora.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css-hojas-de-estilo/yahve.css">
 </head>
-
-<!-- encabezado -logo y spich-->
 <body>
- <!--
-    Nota: Se aplicaron utilidades Grid y reglas responsive desde `../css-hojas-de-estilo/estilos.css`.
-   -->
-  <!-- NO BORRAR: BOTÓN WHATSAPP - Requerido por el sitio. Mantener bajo ninguna circunstancia. -->
-  <!-- Botón de WhatsApp flotante -->
-  <a href="https://wa.me/+543516009938" target="_blank" rel="noopener" aria-label="WhatsApp" class="whatsapp-button whatsapp-fixed">
-    <i class="fa-brands fa-whatsapp"></i>
-  </a>
 
-  
-     
- <header class="encabezado">
-   <!-- menu principal-->
-  
-  <h1>BARBERIA YAHVE</h1>
-  <h3 class="animate--fade-in">TU ESTILO , TU FLOW</h3>
-  <a href="../index.html" class="logo-link">
-<img src="../assets/logo.jpeg" alt="logo" class="img-logo animate--slide-up">
-  </a>
+  <header class="topbar">
+    <a class="marca" href="../index.html" aria-label="Yahvé Barbería, inicio">
+      <img src="../assets/logo.jpeg" alt="">
+      <span><b>YAHVÉ</b><small>Barbería</small></span>
+    </a>
+    <nav class="nav" aria-label="Principal">
+      <a href="../index.html">Inicio</a>
+      <a href="quienes-somos.html">Quiénes somos</a>
+      <a href="servicios.html">Servicios</a>
+      <a href="blog.html">Blog</a>
+      <a href="#reservar" class="nav-cta" aria-current="page">Reservar</a>
+    </nav>
+  </header>
 
-  <nav class="sticky navbar navbar-expand-lg navbar-dark" aria-label="Main navigation">
-    <div class="container-fluid">
-      <a class="navbar-brand" href="#">YAHVE</a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavA" aria-controls="mainNavA" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="mainNavA">
-        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
-          <li class="nav-item"><a class="nav-link" href="quienes-somos.html">¿Quienes somos?</a></li>
-          <li class="nav-item"><a class="nav-link" href="servicios.html">Servicios</a></li>
-          <li class="nav-item"><a class="nav-link" href="agenda.html">Agenda</a></li>
-          <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
-        </ul>
-      </div>
-    </div>
-  </nav>
-</header>
-     <!-- subtitulo -->
-  <main>
-    <div class="container">
-      <h2>Agenda tu turno</h2>
-      <p class="animate--slide-up">
-        Agenda tu turno con anticipación para asegurar tu lugar y evitar esperas innecesarias.</p>
-      <form action="#" method="post">
-        <div id="servicios-disponibles" class="row row-cols-1 row-cols-md-2 g-3 mb-4"></div>
-
-        <label for="servicio">Elige tu servicio:</label>
-        <select id="servicio" name="servicio" required>
-          <option value="">-- Cargando servicios desde JSON... --</option>
-        </select>
-        <p id="precio-servicio" class="mt-2 fw-bold"></p>
-
-        <label for="fecha">Elige el día:</label>
-        <input type="date" id="fecha" name="fecha" required>
-        <small id="aviso-fecha" class="text-muted d-block mb-2"></small>
-
-        <label for="hora">Elige el horario:</label>
-        <select id="hora" name="hora" required>
-          <option value="">-- Selecciona un horario --</option>
-          <option value="10:00">10:00 AM</option>
-          <option value="11:00">11:00 AM</option>
-          <option value="12:00">12:00 PM</option>
-          <option value="15:00">3:00 PM</option>
-          <option value="16:00">4:00 PM</option>
-          <option value="17:00">5:00 PM</option>
-        </select>
-
-        <label for="telefono">Tu número de teléfono:</label>
-        <input type="tel" id="telefono" name="telefono" placeholder="+54 9 ..." required>
-
-        <label for="email">Tu email (para enviarte el recordatorio):</label>
-        <input type="email" id="email" name="email" placeholder="tucorreo@ejemplo.com" required>
-
-        <button type="submit">Enviar reserva</button>
-        <div id="resumen-turno" class="mt-4"></div>
-      </form>
-    </div>
-  </main>
-  <footer>
-    <div class="container">
-      <h6 class="animate--zoom-in">
-        🔥 Gracias por ser parte de esta revolución del estilo. En Barbershop YAHVE no solo cortamos cabello, creamos identidad. Cada visita, cada mensaje y cada recomendación hacen que sigamos creciendo con más flow y pasión. 🙌💈 Gracias por elegirnos, por confiar en nuestras manos y por ser parte de esta familia que transforma el look en actitud. Esto recién empieza… ¡y vos sos parte de la historia! ✂️✨
-      </h6>
-      <p>Seguinos en nuestras redes sociales</p>
-      <hr>
-      <div class="d-flex flex-column flex-md-row gap-3 align-items-center">
-        <a href="https://www.instagram.com/yahve.barberia" target="_blank" class="link-instagram" aria-label="Instagram">
-          <i class="fa-brands fa-instagram"></i> Instagram
-        </a>
-        <a href="../presentacion.html" class="btn btn-outline-light btn-sm" target="_blank">Ver documentación del proyecto</a>
-      </div>
-    </div>
-  </footer>
-
-
-    
-  <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1055;">
-    <div id="toast-confirmacion" class="toast align-items-center text-bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true">
-      <div class="d-flex">
-        <div class="toast-body">
-          ✅ Turno confirmado. Estamos preparando tu mensaje de WhatsApp.
+  <section class="portada">
+    <div class="portada-int">
+      <div>
+        <h1>Reservá tu turno</h1>
+        <p>Elegí el servicio, tu barbero y el horario que te queda cómodo. No pagás nada ahora: pagás en el local.</p>
+        <div class="datos-local">
+          <a class="chip-link" id="link-mapa" href="#" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            <span id="txt-direccion">Av. 24 de Septiembre 1814</span>
+          </a>
+          <a class="chip-link" id="link-instagram" href="#" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+            <span id="txt-instagram">@yahve.barberia</span>
+          </a>
         </div>
-        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Cerrar"></button>
       </div>
+      <div class="sello"><img src="../assets/logo.jpeg" alt="Logo de Yahvé Barbería"></div>
+    </div>
+  </section>
+  <div class="poste" role="presentation"></div>
+
+  <main id="reservar">
+    <!-- FORMULARIO DE RESERVA -->
+    <form id="form-reserva" class="reserva" novalidate>
+
+      <section class="paso" aria-labelledby="t-servicio">
+        <div class="paso-titulo"><span class="paso-num">1</span><div><h2 id="t-servicio">Servicio</h2></div></div>
+        <div id="lista-servicios" class="opciones" role="radiogroup" aria-labelledby="t-servicio">
+          <div class="cargando"><span class="ruedita"></span>Cargando servicios…</div>
+        </div>
+      </section>
+
+      <section class="paso" aria-labelledby="t-barbero">
+        <div class="paso-titulo"><span class="paso-num">2</span><div><h2 id="t-barbero">Barbero</h2><p>Así sabés con quién te cortás y lo reconocés al llegar.</p></div></div>
+        <div id="lista-barberos" class="barberos" role="radiogroup" aria-labelledby="t-barbero"></div>
+      </section>
+
+      <section class="paso" aria-labelledby="t-dia">
+        <div class="paso-titulo"><span class="paso-num">3</span><div><h2 id="t-dia">Día y horario</h2><p>Solo te mostramos los horarios libres.</p></div></div>
+        <div id="lista-dias" class="dias" role="radiogroup" aria-label="Día"></div>
+        <div id="lista-horas" aria-live="polite"></div>
+      </section>
+
+      <section class="paso" aria-labelledby="t-datos">
+        <div class="paso-titulo"><span class="paso-num">4</span><div><h2 id="t-datos">Tus datos</h2><p>Te escribimos por WhatsApp para confirmar.</p></div></div>
+        <div class="campos">
+          <div class="campo">
+            <label for="nombre">Nombre</label>
+            <input id="nombre" name="nombre" autocomplete="given-name" required maxlength="40">
+          </div>
+          <div class="campo">
+            <label for="apellido">Apellido</label>
+            <input id="apellido" name="apellido" autocomplete="family-name" required maxlength="40">
+          </div>
+          <div class="campo ancho">
+            <label for="telefono">WhatsApp</label>
+            <input id="telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel" placeholder="351 600 9938" required>
+            <span class="ayuda">Con código de área, sin 0 ni 15.</span>
+          </div>
+          <div class="campo ancho">
+            <label for="email">Email <small>(opcional, para recordarte el turno)</small></label>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="tucorreo@ejemplo.com">
+          </div>
+          <label class="aviso campo ancho" for="tolerancia">
+            <input type="checkbox" id="tolerancia" required>
+            <span><strong>Tenés <span class="txt-tolerancia">5</span> minutos de tolerancia.</strong> Pasado ese tiempo, el turno se cae y queda libre para otro cliente.</span>
+          </label>
+        </div>
+        <div id="mensaje-form" role="alert"></div>
+      </section>
+    </form>
+
+    <!-- CONFIRMACIÓN (se muestra al reservar) -->
+    <section id="confirmacion" class="confirmacion oculto" aria-live="polite"></section>
+  </main>
+
+  <div class="resumen-barra" id="resumen-barra">
+    <div class="resumen-int">
+      <div class="resumen-texto" id="resumen-texto">Elegí un servicio para empezar.</div>
+      <div class="resumen-total" id="resumen-total"></div>
+      <button type="submit" form="form-reserva" class="btn claro" id="btn-confirmar" disabled>Confirmar turno</button>
     </div>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="../app.js"></script>
-  
+  <section class="info" aria-label="Información del local">
+    <div class="info-int">
+      <div>
+        <h3>Horarios</h3>
+        <ul>
+          <li><span>Lunes a viernes</span><b>11:00 a 21:00</b></li>
+          <li><span>Sábados</span><b>10:00 a 22:00</b></li>
+          <li><span>Domingos</span><b>Cerrado</b></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Dónde estamos</h3>
+        <p id="info-direccion">Av. 24 de Septiembre 1814, Córdoba</p>
+        <p style="margin-top:12px"><a class="btn claro chico" id="info-mapa" href="#" target="_blank" rel="noopener">Cómo llegar</a></p>
+      </div>
+      <div>
+        <h3>¿Dudas?</h3>
+        <p>Escribinos y te respondemos.</p>
+        <p style="margin-top:12px"><a class="btn claro chico" id="info-whatsapp" href="#" target="_blank" rel="noopener">WhatsApp</a></p>
+      </div>
+    </div>
+  </section>
+  <footer class="pie">
+    <span>© Yahvé Barbería · Córdoba</span>
+    <a href="panel.html">Acceso equipo</a>
+  </footer>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/agenda.js"></script>
 </body>
 </html>

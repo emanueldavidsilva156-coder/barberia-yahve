@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel del equipo | Yahvé Barbería</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#141414">
+  <link rel="icon" type="image/jpeg" href="../assets/logo.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css-hojas-de-estilo/yahve.css">
+</head>
+<body class="panel-body">
+
+  <!-- INGRESO -->
+  <section id="vista-login" class="login">
+    <div class="login-caja">
+      <div class="login-cab">
+        <img src="../assets/logo.jpeg" alt="Yahvé Barbería">
+        <h1>Panel del equipo</h1>
+        <p>Ingresá con tu usuario</p>
+      </div>
+      <form id="form-login" novalidate>
+        <div class="campo">
+          <label for="login-usuario">Usuario</label>
+          <input id="login-usuario" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+        </div>
+        <div class="campo">
+          <label for="login-clave">Contraseña</label>
+          <input id="login-clave" type="password" autocomplete="current-password" required>
+        </div>
+        <div id="login-mensaje" role="alert"></div>
+        <button class="btn" type="submit" id="btn-login">Entrar</button>
+        <a href="agenda.html" style="text-align:center;font-size:14px;color:var(--gris)">← Volver a la agenda</a>
+      </form>
+    </div>
+  </section>
+
+  <!-- APLICACIÓN -->
+  <div id="vista-app" class="oculto">
+    <header class="topbar">
+      <a class="marca" href="agenda.html" aria-label="Ver agenda pública">
+        <img src="../assets/logo.jpeg" alt="">
+        <span><b>YAHVÉ</b><small>Panel</small></span>
+      </a>
+      <div class="fila">
+        <div class="usuario-chip" id="usuario-chip"></div>
+        <button class="btn claro chico" id="btn-salir" type="button">Salir</button>
+      </div>
+    </header>
+    <nav class="pestanias" id="pestanias" role="tablist" aria-label="Secciones del panel"></nav>
+    <main class="contenido" id="contenido" role="tabpanel"></main>
+  </div>
+
+  <div id="modal-raiz"></div>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/panel.js"></script>
+</body>
+</html>
